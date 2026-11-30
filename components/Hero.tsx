@@ -60,10 +60,10 @@ export default function Hero() {
     <section className="hero" ref={root}>
       <div className="wrap topbar">
         <span className="brand">
-          <i>V</i> eqsvsall
+          <i>v</i> eqsvsall
         </span>
         <a className="btn green" href={WA_CHAT} target="_blank" rel="noopener noreferrer">
-          Chat gue ↗
+          chat gue ↗
         </a>
       </div>
 
@@ -96,9 +96,9 @@ export default function Hero() {
         <span className="chip status">
           <span className="dot" /> online & siap dihubungi
         </span>
-        <Title as="h1" mode="load" text="Semua link gue, *satu* tempat." />
+        <Title as="h1" mode="load" text="semua link gue, *satu* tempat." />
         <p className="lead">
-          WhatsApp Channel, TikTok, dan Instagram. Pilih jalurnya, tinggal klik, nggak perlu nyari-nyari lagi.
+          semua akun sosial gue dalam satu tempat. tinggal pilih dan langsung terhubung.
         </p>
       </div>
 
@@ -109,7 +109,7 @@ export default function Hero() {
           </defs>
           <text>
             <textPath href="#circ" textLength="446" lengthAdjust="spacing">
-              SCROLL • SCROLL • SCROLL •
+              scroll • scroll • scroll •
             </textPath>
           </text>
           <text x="100" y="114" textAnchor="middle" fontSize="40">

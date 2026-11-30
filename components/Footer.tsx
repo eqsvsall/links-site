@@ -5,7 +5,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import Title from "./Title";
-import { PHONE_DISPLAY, WA_CHAT } from "@/lib/links";
+import { WA_CHAT } from "@/lib/links";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -42,13 +42,12 @@ export default function Footer() {
   return (
     <footer className="foot" ref={root}>
       <div className="wrap">
-        <Title text="Ayo *ngobrol.*" />
-        <p className="fade">Ada pertanyaan atau mau kerja bareng? Langsung chat aja lewat WhatsApp.</p>
-        <div className="num fade">{PHONE_DISPLAY}</div>
+        <Title text="ayo *ngobrol.*" />
+        <p className="fade">ada pertanyaan atau mau kerja bareng? langsung chat aja lewat whatsapp.</p>
         <a className="btn green fade" href={WA_CHAT} target="_blank" rel="noopener noreferrer" style={{ color: "#111" }}>
-          Buka WhatsApp ↗
+          buka whatsapp ↗
         </a>
-        <small className="fade">© 2026 EQSVSALL</small>
+        <small className="fade">© 2026 eqsvsall</small>
       </div>
     </footer>
   );

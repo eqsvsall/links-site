@@ -18,7 +18,7 @@ const mono = Space_Mono({
 
 export const metadata: Metadata = {
   title: "eqsvsall · semua link",
-  description: "Semua link eqsvsall di satu tempat: WhatsApp Channel, TikTok, dan Instagram.",
+  description: "Semua link eqsvsall di satu tempat: whatsapp, instagram, dan tiktok.",
   icons: { icon: "/icon.svg" },
 };
 

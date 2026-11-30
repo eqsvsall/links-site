@@ -5,7 +5,6 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { FaInstagram, FaTiktok, FaWhatsapp } from "react-icons/fa6";
-import Title from "./Title";
 import { CARDS, type IconKey } from "@/lib/links";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
@@ -104,15 +103,9 @@ export default function Cards() {
   return (
     <section className="cards-sec" ref={root} id="links">
       <div className="wrap">
-        <div className="cards-head">
-          <span className="chip">03 jalur</span>
-          <Title text="Pilih *jalurnya.*" />
-        </div>
-
         <div className="card-list">
           {CARDS.map((c) => (
             <a key={c.no} className="card" href={c.href} target="_blank" rel="noopener noreferrer" aria-label={`${c.title} — ${c.sub}`}>
-              <span className="no">{c.no}</span>
               <span className="tile" style={{ background: c.tile }}>
                 {ICONS[c.icon]}
               </span>

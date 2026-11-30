@@ -4,7 +4,7 @@ import { useRef } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { FaWhatsapp } from "react-icons/fa6";
-import { PHONE_DISPLAY, WA_CHAT } from "@/lib/links";
+import { WA_CHAT } from "@/lib/links";
 
 gsap.registerPlugin(useGSAP);
 
@@ -48,13 +48,9 @@ export default function FloatingWhatsApp() {
   );
 
   return (
-    <a ref={ref} className="wa-float" href={WA_CHAT} target="_blank" rel="noopener noreferrer" aria-label={`Chat WhatsApp ${PHONE_DISPLAY}`}>
+    <a ref={ref} className="wa-float" href={WA_CHAT} target="_blank" rel="noopener noreferrer" aria-label="buka chat whatsapp">
       <span className="logo">
         <FaWhatsapp />
-      </span>
-      <span className="lbl">
-        <small>Chat WhatsApp</small>
-        <span>{PHONE_DISPLAY}</span>
       </span>
     </a>
   );
