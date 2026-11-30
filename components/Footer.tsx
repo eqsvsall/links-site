@@ -44,7 +44,7 @@ export default function Footer() {
         <Title text="ayo ngobrol." />
         <p className="fade">ada pertanyaan atau mau kerja bareng? langsung chat aja lewat whatsapp.</p>
         <a className="btn green fade" href={WA_CHAT} target="_blank" rel="noopener noreferrer" style={{ color: "#111" }}>
-          buka whatsapp ↗
+          buka whatsapp
         </a>
         <div className="foot-details fade" aria-label="ringkasan website">
           <span>whatsapp</span>
@@ -53,7 +53,7 @@ export default function Footer() {
           <span>always connected ✳</span>
         </div>
         <div className="foot-divider fade" />
-        <small className="fade">© 2026 eqsvsall · semua link gue, satu tempat.</small>
+        <small className="fade">© 2026 eqsvsall · semua link gw, satu tempat.</small>
       </div>
     </footer>
   );
