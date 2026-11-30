@@ -53,7 +53,7 @@ export default function Footer() {
           <span>always connected ✳</span>
         </div>
         <div className="foot-divider fade" />
-        <small className="fade">© 2026 eqsvsall · semua link gue, satu tempat.</small>
+        <small className="fade">© 2026 eqsvsall · semua link gw, satu tempat.</small>
       </div>
     </footer>
   );
