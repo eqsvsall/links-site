@@ -1,3 +1,11 @@
+@font-face {
+  font-family: "Metal Mania";
+  src: url("/fonts/metal-mania-latin-400-normal.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
 :root {
   --bg: #f6f1e7;
   --paper: #fffaf0;
@@ -43,9 +51,12 @@ html.lenis body {
 
 body {
   margin: 0;
-  background: var(--bg);
+  background:
+    radial-gradient(ellipse at 12% 8%, rgba(255, 226, 122, 0.18), transparent 32%),
+    radial-gradient(ellipse at 92% 38%, rgba(200, 182, 255, 0.12), transparent 30%),
+    linear-gradient(145deg, #f8f4eb 0%, #f2eddf 52%, #f8f3e8 100%);
   color: var(--ink);
-  font-family: var(--font-sans);
+  font-family: "Metal Mania", sans-serif;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
 }
@@ -57,7 +68,7 @@ body::before {
   inset: 0;
   pointer-events: none;
   z-index: 90;
-  opacity: 0.35;
+  opacity: 0.13;
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .07 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
 }
 
@@ -73,6 +84,18 @@ main {
 .wrap {
   width: min(1120px, 100% - 40px);
   margin-inline: auto;
+}
+
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+svg text {
+  font-family: "Metal Mania", sans-serif;
 }
 
 /* ---------- kata per kata ---------- */
@@ -97,10 +120,12 @@ main {
 }
 
 .display {
-  font-weight: 700;
-  line-height: 0.98;
-  letter-spacing: -0.035em;
+  font-family: "Metal Mania", sans-serif;
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: 0.005em;
   margin: 0;
+  text-wrap: balance;
 }
 
 /* ---------- chip & sticker ---------- */
@@ -112,7 +137,7 @@ main {
   border: var(--bw) solid var(--ink);
   border-radius: 999px;
   background: var(--paper);
-  font-family: var(--font-mono);
+  font-family: "Metal Mania", sans-serif;
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.06em;
@@ -206,9 +231,15 @@ main {
   padding-top: 56px;
 }
 .hero h1 {
-  font-size: clamp(48px, 11.5vw, 148px);
+  position: relative;
+  z-index: 3;
+  max-width: 900px;
+  font-size: clamp(54px, 12vw, 148px);
+  line-height: 1.04;
 }
 .hero p.lead {
+  position: relative;
+  z-index: 3;
   max-width: 520px;
   margin: 0;
   font-size: clamp(17px, 2.2vw, 21px);
@@ -222,19 +253,20 @@ main {
   pointer-events: none;
 }
 .shape.circle {
-  width: clamp(110px, 20vw, 240px);
+  width: clamp(90px, 15vw, 180px);
   aspect-ratio: 1;
   border-radius: 50%;
   background: var(--lilac);
   border: var(--bw) solid var(--ink);
   box-shadow: 8px 8px 0 var(--ink);
-  top: 14%;
-  right: 6%;
+  top: 17%;
+  right: 5%;
 }
 .shape.star {
-  width: clamp(70px, 11vw, 130px);
-  top: 58%;
-  right: 22%;
+  width: clamp(58px, 8vw, 96px);
+  top: auto;
+  bottom: 18%;
+  right: 8%;
 }
 .shape.squiggle {
   width: clamp(120px, 20vw, 230px);
@@ -242,14 +274,7 @@ main {
   left: 4%;
 }
 .shape.block {
-  width: clamp(64px, 9vw, 110px);
-  aspect-ratio: 1;
-  background: var(--pink);
-  border: var(--bw) solid var(--ink);
-  border-radius: 22px;
-  box-shadow: 6px 6px 0 var(--ink);
-  top: 40%;
-  left: 52%;
+  display: none;
 }
 
 .badge {
@@ -271,7 +296,7 @@ main {
   height: 100%;
 }
 .badge text {
-  font-family: var(--font-mono);
+  font-family: "Metal Mania", sans-serif;
   font-weight: 700;
   font-size: 19px;
   letter-spacing: 1px;
@@ -308,7 +333,7 @@ main {
   background: var(--mint);
   border: var(--bw) solid var(--ink);
   border-radius: 18px;
-  font-family: var(--font-mono);
+  font-family: "Metal Mania", sans-serif;
   font-weight: 700;
   font-size: clamp(15px, 2.4vw, 22px);
   box-shadow: 5px 5px 0 var(--ink);
@@ -375,7 +400,7 @@ main {
   -webkit-tap-highlight-color: transparent;
 }
 .card .no {
-  font-family: var(--font-mono);
+  font-family: "Metal Mania", sans-serif;
   font-size: 15px;
   color: var(--muted);
   width: 28px;
@@ -419,7 +444,50 @@ main {
   background: transparent;
 }
 
-@media (max-width: 430px) {
+@media (max-width: 600px) {
+  .hero {
+    min-height: 100svh;
+    padding-top: 22px;
+    padding-bottom: 92px;
+  }
+  .hero-body {
+    gap: 22px;
+    padding-top: 68px;
+    padding-bottom: 46px;
+  }
+  .hero h1 {
+    max-width: 100%;
+    font-size: clamp(54px, 15vw, 88px);
+    line-height: 1.08;
+  }
+  .hero p.lead {
+    max-width: 92%;
+    font-size: 16px;
+    line-height: 1.55;
+  }
+  .shape.circle {
+    width: 82px;
+    top: 15%;
+    right: 6%;
+    opacity: 0.75;
+  }
+  .shape.star {
+    width: 54px;
+    bottom: 12%;
+    right: 8%;
+    opacity: 0.8;
+  }
+  .shape.squiggle {
+    width: 105px;
+    bottom: 7%;
+    left: 5%;
+    opacity: 0.65;
+  }
+  .badge {
+    width: 78px;
+    right: 18px;
+    bottom: 18px;
+  }
   .card .no {
     display: none;
   }
@@ -447,7 +515,7 @@ main {
   line-height: 1.5;
 }
 .foot .num {
-  font-family: var(--font-mono);
+  font-family: "Metal Mania", sans-serif;
   font-size: clamp(18px, 3vw, 26px);
   font-weight: 700;
   margin: 28px 0;
@@ -455,7 +523,7 @@ main {
 .foot small {
   display: block;
   margin-top: 60px;
-  font-family: var(--font-mono);
+  font-family: "Metal Mania", sans-serif;
   font-size: 13px;
   letter-spacing: 0.1em;
   color: #8f8a7d;
