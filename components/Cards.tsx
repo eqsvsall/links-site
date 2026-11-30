@@ -103,6 +103,10 @@ export default function Cards() {
   return (
     <section className="cards-sec" ref={root} id="links">
       <div className="wrap">
+        <div className="cards-intro">
+          <span className="section-kicker">— social links</span>
+          <h2 className="display">temuin gue di sini.</h2>
+        </div>
         <div className="card-list">
           {CARDS.map((c) => (
             <a key={c.no} className="card" href={c.href} target="_blank" rel="noopener noreferrer" aria-label={`${c.title} — ${c.sub}`}>

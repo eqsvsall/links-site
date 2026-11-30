@@ -96,7 +96,7 @@ export default function Hero() {
         <span className="chip status">
           <span className="dot" /> online & siap dihubungi
         </span>
-        <Title as="h1" mode="load" text="semua link gue, *satu* tempat." />
+        <Title as="h1" mode="load" text="semua link gue, satu *tempat*." />
         <p className="lead">
           semua akun sosial gue dalam satu tempat. tinggal pilih dan langsung terhubung.
         </p>
