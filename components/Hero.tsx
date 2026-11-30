@@ -63,7 +63,7 @@ export default function Hero() {
           <i>v</i> eqsvsall
         </span>
         <a className="btn green" href={WA_CHAT} target="_blank" rel="noopener noreferrer">
-          chat gw ↗
+          chat gw
         </a>
       </div>
 
