@@ -63,7 +63,7 @@ export default function Hero() {
           <i>v</i> eqsvsall
         </span>
         <a className="btn green" href={WA_CHAT} target="_blank" rel="noopener noreferrer">
-          chat gue ↗
+          chat gw ↗
         </a>
       </div>
 
@@ -98,7 +98,7 @@ export default function Hero() {
         </span>
         <Title as="h1" mode="load" text="semua link gue, satu tempat." />
         <p className="lead">
-          semua akun sosial gue dalam satu tempat. tinggal pilih dan langsung terhubung.
+          semua akun sosial gw dalam satu tempat. tinggal pilih dan langsung terhubung.
         </p>
       </div>
 
@@ -109,7 +109,7 @@ export default function Hero() {
           </defs>
           <text>
             <textPath href="#circ" textLength="446" lengthAdjust="spacing">
-              scroll • scroll • scroll •
+              pajiii • pajii and sall • eqsvsall •
             </textPath>
           </text>
           <text x="100" y="114" textAnchor="middle" fontSize="40">
