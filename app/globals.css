@@ -115,33 +115,6 @@ svg text {
   will-change: transform;
   transform-origin: 0% 100%;
 }
-/* marker highlight hanya muncul pada kata yang dibungkus tanda *...* */
-.mark::before {
-  content: "";
-  position: absolute;
-  z-index: 0;
-  left: -0.075em;
-  right: -0.075em;
-  top: 52%;
-  height: 0.66em;
-  border-radius: 10px 7px 9px 6px;
-  background: linear-gradient(100deg, #ed7b2f 0%, #f58b3c 72%, #ffad5b 100%);
-  transform: scaleX(0) rotate(-2deg);
-  transform-origin: left center;
-  animation: marker-swipe 0.78s cubic-bezier(.16,.82,.25,1) 0.95s forwards;
-}
-@keyframes marker-swipe {
-  0% { transform: scaleX(0) rotate(-2deg); }
-  72% { transform: scaleX(1.045) rotate(-2deg); }
-  100% { transform: scaleX(1) rotate(-2deg); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .mark::before {
-    animation: none;
-    transform: scaleX(1) rotate(-2deg);
-  }
-}
-
 .display {
   font-family: "Metal Mania", sans-serif;
   font-weight: 400;
@@ -464,17 +437,7 @@ svg text {
   color: var(--muted);
   font-size: clamp(14px, 2.2vw, 18px);
 }
-.card .go {
-  flex: none;
-  width: clamp(46px, 8vw, 60px);
-  aspect-ratio: 1;
-  border: var(--bw) solid var(--ink);
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  font-size: 22px;
-  background: transparent;
-}
+
 
 @media (max-width: 600px) {
   /* rapatkan hero agar kartu langsung terlihat setelah deskripsi */
@@ -545,9 +508,6 @@ svg text {
 }
 .foot h2 {
   font-size: clamp(48px, 12vw, 160px);
-}
-.foot .mark .word {
-  color: var(--ink);
 }
 .foot p {
   max-width: 460px;
@@ -767,11 +727,7 @@ svg text {
   }
   .card .txt b { font-size: 21px; line-height: 1; }
   .card .txt span { margin-top: 5px; font-size: 14px; }
-  .card .go {
-    width: 38px;
-    border-width: 2px;
-    font-size: 18px;
-  }
+
 
   .foot {
     padding: 34px 0 calc(62px + env(safe-area-inset-bottom));

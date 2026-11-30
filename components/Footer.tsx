@@ -41,7 +41,7 @@ export default function Footer() {
   return (
     <footer className="foot" ref={root}>
       <div className="wrap">
-        <Title text="ayo *ngobrol*." />
+        <Title text="ayo ngobrol." />
         <p className="fade">ada pertanyaan atau mau kerja bareng? langsung chat aja lewat whatsapp.</p>
         <a className="btn green fade" href={WA_CHAT} target="_blank" rel="noopener noreferrer" style={{ color: "#111" }}>
           buka whatsapp ↗

@@ -17,7 +17,6 @@ const ICONS: Record<IconKey, React.ReactNode> = {
 
 const SHADOW = "6px 6px 0px #111";
 const SHADOW_HOVER = "11px 11px 0px #111";
-const SHADOW_PRESS = "2px 2px 0px #111";
 
 export default function Cards() {
   const root = useRef<HTMLElement>(null);
@@ -46,41 +45,23 @@ export default function Cards() {
             }),
         });
 
-        // hover: kartu terangkat, ikon goyang, panah berputar
+        // hover: kartu terangkat dan ikon sedikit bergoyang
         const cleanups: Array<() => void> = [];
         cards.forEach((card) => {
           const tile = card.querySelector<HTMLElement>(".tile");
-          const go = card.querySelector<HTMLElement>(".go");
-          const arrow = card.querySelector<HTMLElement>(".go span");
-
           const enter = contextSafe!(() => {
             gsap.to(card, { x: -4, y: -4, boxShadow: SHADOW_HOVER, duration: 0.25, ease: "power3.out" });
             gsap.to(tile, { rotate: -8, scale: 1.1, duration: 0.45, ease: "back.out(3)" });
-            gsap.to(go, { backgroundColor: "#111", color: "#fff", duration: 0.25 });
-            gsap.to(arrow, { rotate: 45, duration: 0.35, ease: "back.out(2.5)" });
           });
           const leave = contextSafe!(() => {
             gsap.to(card, { x: 0, y: 0, boxShadow: SHADOW, duration: 0.4, ease: "power3.out" });
             gsap.to(tile, { rotate: 0, scale: 1, duration: 0.45, ease: "elastic.out(1, 0.5)" });
-            gsap.to(go, { backgroundColor: "rgba(0,0,0,0)", color: "#111", duration: 0.25 });
-            gsap.to(arrow, { rotate: 0, duration: 0.35, ease: "power3.out" });
           });
-          const down = contextSafe!(() => {
-            gsap.to(card, { x: 3, y: 3, boxShadow: SHADOW_PRESS, duration: 0.12 });
-          });
-          const up = contextSafe!(() => {
-            gsap.to(card, { x: -4, y: -4, boxShadow: SHADOW_HOVER, duration: 0.2 });
-          });
-
           card.addEventListener("pointerenter", enter);
           card.addEventListener("pointerleave", leave);
-          card.addEventListener("pointerdown", down);
-          card.addEventListener("pointerup", up);
           cleanups.push(() => {
             card.removeEventListener("pointerenter", enter);
             card.removeEventListener("pointerleave", leave);
-            card.removeEventListener("pointerdown", down);
-            card.removeEventListener("pointerup", up);
           });
         });
 
@@ -116,9 +97,6 @@ export default function Cards() {
               <span className="txt">
                 <b>{c.title}</b>
                 <span>{c.sub}</span>
-              </span>
-              <span className="go">
-                <span style={{ display: "inline-block" }}>↗</span>
               </span>
             </a>
           ))}

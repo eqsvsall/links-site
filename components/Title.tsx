@@ -8,7 +8,6 @@ import { useGSAP } from "@gsap/react";
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 type Props = {
-  /** Kata yang dibungkus *bintang* diberi stabilo (marker). */
   text: string;
   as?: "h1" | "h2";
   className?: string;
@@ -55,21 +54,14 @@ export default function Title({ text, as = "h2", className = "", mode = "scrub" 
   );
 
   return (
-    <Tag ref={ref} className={`display ${className}`} aria-label={text.replace(/\*/g, "")}>
-      {(text.match(/\S+/g) ?? []).map((raw, i) => {
-        // Izinkan tanda baca berada setelah penutup marker: *tempat*.
-        const match = raw.match(/^\*([^*]+)\*(.*)$/);
-        const marked = Boolean(match);
-        const word = match ? match[1] : raw;
-        const suffix = match ? match[2] : "";
-        return (
-          <span key={i} aria-hidden="true">
-            <span className={`word-wrap ${marked ? "mark" : ""}`}>
-              <span className="word">{word}</span>
-            </span>{suffix}{" "}
-          </span>
-        );
-      })}
+    <Tag ref={ref} className={`display ${className}`} aria-label={text}>
+      {(text.match(/\S+/g) ?? []).map((word, i) => (
+        <span key={i} aria-hidden="true">
+          <span className="word-wrap">
+            <span className="word">{word}</span>
+          </span>{" "}
+        </span>
+      ))}
     </Tag>
   );
 }
