@@ -47,7 +47,14 @@ export default function Footer() {
         <a className="btn green fade" href={WA_CHAT} target="_blank" rel="noopener noreferrer" style={{ color: "#111" }}>
           buka whatsapp ↗
         </a>
-        <small className="fade">© 2026 eqsvsall</small>
+        <div className="foot-details fade" aria-label="ringkasan website">
+          <span>whatsapp</span>
+          <span>instagram</span>
+          <span>tiktok</span>
+          <span>always connected ✳</span>
+        </div>
+        <div className="foot-divider fade" />
+        <small className="fade">© 2026 eqsvsall · semua link gue, satu tempat.</small>
       </div>
     </footer>
   );
