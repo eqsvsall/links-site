@@ -86,7 +86,7 @@ export default function Cards() {
       <div className="wrap">
         <div className="cards-intro">
           <span className="section-kicker">— social links</span>
-          <h2 className="display">temuin gue di sini.</h2>
+          <h2 className="display">temuin gw di sini.</h2>
         </div>
         <div className="card-list">
           {CARDS.map((c) => (
