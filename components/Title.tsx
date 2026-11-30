@@ -56,14 +56,17 @@ export default function Title({ text, as = "h2", className = "", mode = "scrub" 
 
   return (
     <Tag ref={ref} className={`display ${className}`} aria-label={text.replace(/\*/g, "")}>
-      {text.split(" ").map((raw, i) => {
-        const marked = raw.startsWith("*") && raw.endsWith("*");
-        const w = marked ? raw.slice(1, -1) : raw;
+      {(text.match(/\S+/g) ?? []).map((raw, i) => {
+        // Izinkan tanda baca berada setelah penutup marker: *tempat*.
+        const match = raw.match(/^\*([^*]+)\*(.*)$/);
+        const marked = Boolean(match);
+        const word = match ? match[1] : raw;
+        const suffix = match ? match[2] : "";
         return (
           <span key={i} aria-hidden="true">
             <span className={`word-wrap ${marked ? "mark" : ""}`}>
-              <span className="word">{w}</span>
-            </span>{" "}
+              <span className="word">{word}</span>
+            </span>{suffix}{" "}
           </span>
         );
       })}

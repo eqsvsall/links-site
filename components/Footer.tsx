@@ -17,11 +17,10 @@ export default function Footer() {
       const mm = gsap.matchMedia();
       mm.add("(prefers-reduced-motion: no-preference)", () => {
         gsap.from(".foot .fade", {
-          y: 40,
           opacity: 0,
-          duration: 0.9,
-          ease: "power3.out",
-          stagger: 0.12,
+          duration: 0.7,
+          ease: "power2.out",
+          stagger: 0.1,
           scrollTrigger: { trigger: ".foot .fade", start: "top 92%", once: true },
         });
         // teks raksasa miring bergeser pelan (parallax)
@@ -42,7 +41,7 @@ export default function Footer() {
   return (
     <footer className="foot" ref={root}>
       <div className="wrap">
-        <Title text="ayo *ngobrol.*" />
+        <Title text="ayo *ngobrol*." />
         <p className="fade">ada pertanyaan atau mau kerja bareng? langsung chat aja lewat whatsapp.</p>
         <a className="btn green fade" href={WA_CHAT} target="_blank" rel="noopener noreferrer" style={{ color: "#111" }}>
           buka whatsapp ↗
