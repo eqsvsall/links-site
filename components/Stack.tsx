@@ -45,7 +45,7 @@ export default function Stack() {
           <span className="kicker">stack</span>
           <Title text="dibuat dengan." />
           <p className="sec-lead">
-            Halaman ini dibangun dengan teknologi di bawah. Animasinya pakai GSAP dan scroll halus pakai Lenis.
+            web dibangun with full tech stack dibawah
           </p>
         </div>
         <ul className="pills">
