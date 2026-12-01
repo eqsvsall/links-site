@@ -2,7 +2,7 @@ export const PHONE_E164 = "6285787945663";
 
 export const WA_CHANNEL = "https://whatsapp.com/channel/0029VbDfCgTKbYMQYjYulF40";
 
-export const WA_CHAT = `https://wa.me/${PHONE_E164}?text=${encodeURIComponent("halo!")}`;
+export const WA_CHAT = `https://wa.me/${PHONE_E164}?text=${encodeURIComponent("sall!! mau nanya nihh")}`;
 
 export type IconKey = "whatsapp" | "tiktok" | "instagram";
 
