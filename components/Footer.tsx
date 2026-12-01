@@ -1,18 +1,17 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import { FaArrowRight, FaArrowUp, FaCheck, FaInstagram, FaRegCopy, FaTiktok, FaWhatsapp } from "react-icons/fa6";
+import { FaArrowRight, FaArrowUp, FaInstagram, FaTiktok, FaWhatsapp } from "react-icons/fa6";
 import Title from "./Title";
-import { ALIASES, CARDS, NAV, PHONE_DISPLAY, PHONE_E164, WA_CHAT } from "@/lib/links";
+import { CARDS, NAV, WA_CHAT } from "@/lib/links";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 export default function Footer() {
   const root = useRef<HTMLElement>(null);
-  const [copied, setCopied] = useState(false);
 
   useGSAP(
     () => {
@@ -31,16 +30,6 @@ export default function Footer() {
     { scope: root }
   );
 
-  const copyNumber = async () => {
-    try {
-      await navigator.clipboard.writeText(`+${PHONE_E164}`);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 1800);
-    } catch {
-      // clipboard diblokir: tombol tetap aman, nomor tetap tampil di halaman
-    }
-  };
-
   return (
     <footer className="foot" ref={root}>
       <section className="contact" id="kontak" aria-label="kontak">
@@ -56,19 +45,12 @@ export default function Footer() {
                 </span>
                 <span className="wa-cta-txt">
                   <b>buka whatsapp</b>
-                  <small>{PHONE_DISPLAY}</small>
+                  <small>chat langsung</small>
                 </span>
                 <span className="wa-cta-go" aria-hidden="true">
                   <FaArrowRight />
                 </span>
               </a>
-              <button type="button" className="btn btn-lg outline" onClick={copyNumber}>
-                {copied ? <FaCheck aria-hidden="true" /> : <FaRegCopy aria-hidden="true" />}
-                {copied ? "nomor tersalin" : "salin nomor"}
-              </button>
-              <span className="sr-only" role="status" aria-live="polite">
-                {copied ? "nomor whatsapp tersalin" : ""}
-              </span>
             </div>
           </div>
 
@@ -100,7 +82,6 @@ export default function Footer() {
                 <span>eqsvsall</span>
               </a>
               <p>Semua link gw, satu tempat.</p>
-              <span className="alias">{ALIASES}</span>
             </div>
             <nav className="foot-col" aria-label="navigasi footer">
               <h3>halaman</h3>

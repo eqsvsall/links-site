@@ -1,5 +1,6 @@
-export const PHONE_DISPLAY = "+62 857-8794-5663";
 export const PHONE_E164 = "6285787945663";
+
+export const WA_CHANNEL = "https://whatsapp.com/channel/0029VbDfCgTKbYMQYjYulF40";
 
 export const WA_CHAT = `https://wa.me/${PHONE_E164}?text=${encodeURIComponent("halo!")}`;
 
@@ -19,16 +20,16 @@ export const CARDS: LinkCard[] = [
   {
     no: "01",
     title: "whatsapp",
-    sub: PHONE_DISPLAY,
-    action: "chat langsung",
-    href: WA_CHAT,
+    sub: "saluran whatsapp",
+    action: "buka saluran",
+    href: WA_CHANNEL,
     icon: "whatsapp",
     tile: "#B5F2D0",
   },
   {
     no: "02",
     title: "instagram",
-    sub: "@eqsvsall",
+    sub: "ikuti di instagram",
     action: "buka profil",
     href: "https://www.instagram.com/eqsvsall",
     icon: "instagram",
@@ -37,7 +38,7 @@ export const CARDS: LinkCard[] = [
   {
     no: "03",
     title: "tiktok",
-    sub: "@cryvfbornn",
+    sub: "tonton di tiktok",
     action: "buka profil",
     href: "https://www.tiktok.com/@cryvfbornn",
     icon: "tiktok",
@@ -58,4 +59,3 @@ export const STEPS = [
   { no: "3", title: "ngobrol", text: "ada yang mau ditanyain atau diajak kerja bareng? chat aja lewat whatsapp." },
 ];
 
-export const ALIASES = "pajii • pajiixall • eqsvsall";

@@ -33,7 +33,7 @@ Desainnya menggabungkan nuansa **soft brutalism** dengan latar seperti kertas, g
 - **Kartu link** WhatsApp, Instagram, TikTok: animasi masuk, hover terangkat, dan fokus keyboard.
 - **Alur** dengan judul per kata, kata dicoret (strike), stiker berputar, dan tiga langkah yang berotasi saat scroll.
 - **Stack** teknologi yang dipakai.
-- **Kontak dan footer**: tombol "buka whatsapp" dengan nomor, tombol salin nomor, daftar kontak, navigasi, dan tombol ke atas.
+- **Kontak dan footer**: tombol "buka whatsapp", daftar kontak, navigasi, dan tombol ke atas.
 - **WhatsApp mengambang** dengan denyut pelan; menyingkir saat bagian kontak terlihat.
 - **Background music** berulang; browser dapat menunggu interaksi pertama sebelum memulai audio.
 - **Reduced-motion**, fokus keyboard yang terlihat, dan tata letak responsif.
