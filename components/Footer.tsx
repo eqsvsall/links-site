@@ -101,7 +101,7 @@ export default function Footer() {
             </div>
           </div>
           <div className="foot-line">
-            <small>© 2026 eqsvsall. dibuat dengan next.js, gsap, dan lenis.</small>
+            <small>© 2026 eqsvsall</small>
             <a className="to-top" href="#top">
               ke atas
               <FaArrowUp aria-hidden="true" />
