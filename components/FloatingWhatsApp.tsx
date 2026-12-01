@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { FaWhatsapp } from "react-icons/fa6";
@@ -8,50 +8,59 @@ import { WA_CHAT } from "@/lib/links";
 
 gsap.registerPlugin(useGSAP);
 
-/** Tombol WhatsApp di pojok bawah, berisi logo dan nomor. */
+/** Tombol WhatsApp mengambang. Berdenyut pelan, dan menyingkir saat bagian kontak terlihat supaya tidak dobel. */
 export default function FloatingWhatsApp() {
-  const ref = useRef<HTMLAnchorElement>(null);
+  const btn = useRef<HTMLAnchorElement>(null);
+  const [hidden, setHidden] = useState(false);
+
+  useEffect(() => {
+    const target = document.getElementById("kontak");
+    if (!target || typeof IntersectionObserver === "undefined") return;
+    const io = new IntersectionObserver(([entry]) => setHidden(entry.isIntersecting), {
+      rootMargin: "0px 0px -15% 0px",
+      threshold: 0.05,
+    });
+    io.observe(target);
+    return () => io.disconnect();
+  }, []);
 
   useGSAP(
-    (_ctx, contextSafe) => {
-      const el = ref.current;
+    () => {
+      const el = btn.current;
       if (!el) return;
       const mm = gsap.matchMedia();
-
       mm.add("(prefers-reduced-motion: no-preference)", () => {
-        gsap.fromTo(
-          el,
-          { y: 90, opacity: 0, scale: 0.8 },
-          { y: 0, opacity: 1, scale: 1, duration: 0.9, delay: 1.6, ease: "back.out(1.8)" }
-        );
-
-        const enter = contextSafe!(() => {
-          gsap.to(el, { x: -3, y: -3, boxShadow: "8px 8px 0px #111", duration: 0.2 });
-          gsap.fromTo(".wa-float .logo", { rotate: -12 }, { rotate: 0, duration: 0.7, ease: "elastic.out(1, 0.35)" });
+        gsap.from(el, {
+          y: 72,
+          opacity: 0,
+          scale: 0.7,
+          duration: 0.9,
+          delay: 1.4,
+          ease: "back.out(1.7)",
+          clearProps: "transform,opacity",
         });
-        const leave = contextSafe!(() => {
-          gsap.to(el, { x: 0, y: 0, boxShadow: "5px 5px 0px #111", duration: 0.3 });
-        });
-        el.addEventListener("pointerenter", enter);
-        el.addEventListener("pointerleave", leave);
-        return () => {
-          el.removeEventListener("pointerenter", enter);
-          el.removeEventListener("pointerleave", leave);
-        };
-      });
-
-      mm.add("(prefers-reduced-motion: reduce)", () => {
-        gsap.set(el, { opacity: 1 });
       });
     },
-    { scope: ref }
+    { scope: btn }
   );
 
   return (
-    <a ref={ref} className="wa-float" href={WA_CHAT} target="_blank" rel="noopener noreferrer" aria-label="buka chat whatsapp">
-      <span className="logo">
-        <FaWhatsapp />
-      </span>
-    </a>
+    <div className="wa-fab" data-hidden={hidden ? "true" : "false"} aria-hidden={hidden}>
+      <a
+        ref={btn}
+        className="wa-fab-btn"
+        href={WA_CHAT}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="chat gw di whatsapp"
+        tabIndex={hidden ? -1 : 0}
+      >
+        <span className="wa-fab-pulse" aria-hidden="true" />
+        <FaWhatsapp aria-hidden="true" />
+        <span className="wa-fab-tip" aria-hidden="true">
+          chat gw
+        </span>
+      </a>
+    </div>
   );
 }

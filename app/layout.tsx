@@ -16,10 +16,14 @@ const mono = Space_Mono({
   display: "swap",
 });
 
+const TITLE = "eqsvsall · semua link di satu tempat";
+const DESC = "WhatsApp, Instagram, dan TikTok eqsvsall di satu halaman. Pilih satu, langsung terhubung.";
+
 export const metadata: Metadata = {
-  title: "eqsvsall · semua link",
-  description: "Semua link eqsvsall di satu tempat: whatsapp, instagram, dan tiktok.",
+  title: TITLE,
+  description: DESC,
   icons: { icon: "/icon.svg" },
+  openGraph: { title: TITLE, description: DESC, type: "website", locale: "id_ID" },
 };
 
 export const viewport: Viewport = {
@@ -29,7 +33,12 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="id" className={`${grotesk.variable} ${mono.variable}`}>
-      <body>{children}</body>
+      <body>
+        <a className="skip" href="#links">
+          lewati ke konten
+        </a>
+        {children}
+      </body>
     </html>
   );
 }

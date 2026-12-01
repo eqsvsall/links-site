@@ -28,14 +28,15 @@ Desainnya menggabungkan nuansa **soft brutalism** dengan latar seperti kertas, g
 
 ## Fitur utama
 
-- **Hero section** dengan identitas EQSVSALL, status online, dan headline utama.
-- **Social link cards** untuk WhatsApp, Instagram, dan TikTok.
-- **Animasi GSAP** untuk elemen hero, judul, kartu, hover, dan elemen dekoratif saat halaman digulir.
-- **Smooth scrolling** menggunakan Lenis yang terhubung dengan GSAP ScrollTrigger.
-- **Floating WhatsApp button** agar pengunjung dapat memulai percakapan dari bagian mana pun.
-- **Background music** dengan pemutaran berulang; browser dapat menunggu interaksi pertama sebelum memulai audio.
-- **Reduced-motion support** untuk menghormati preferensi gerakan pada perangkat pengunjung.
-- **Responsive layout** untuk tampilan mobile dan desktop.
+- **Navigasi sticky** dengan tombol chat WhatsApp; tautan #anchor digulir halus lewat Lenis.
+- **Hero** dua kolom: headline, dua aksi (chat WhatsApp, lihat semua link), dan tiga tile ikon bertumpuk dengan parallax.
+- **Kartu link** WhatsApp, Instagram, TikTok: animasi masuk, hover terangkat, dan fokus keyboard.
+- **Alur** dengan judul per kata, kata dicoret (strike), stiker berputar, dan tiga langkah yang berotasi saat scroll.
+- **Stack** teknologi yang dipakai.
+- **Kontak dan footer**: tombol "buka whatsapp" dengan nomor, tombol salin nomor, daftar kontak, navigasi, dan tombol ke atas.
+- **WhatsApp mengambang** dengan denyut pelan; menyingkir saat bagian kontak terlihat.
+- **Background music** berulang; browser dapat menunggu interaksi pertama sebelum memulai audio.
+- **Reduced-motion**, fokus keyboard yang terlihat, dan tata letak responsif.
 
 ## Tech stack
 

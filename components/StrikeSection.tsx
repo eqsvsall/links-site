@@ -4,6 +4,7 @@ import { useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
+import { STEPS } from "@/lib/links";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -17,7 +18,7 @@ function W({ children }: { children: React.ReactNode }) {
   );
 }
 
-/** Teks dicoret (strike), stiker berputar masuk, dan chip yang berotasi saat scroll. */
+/** Judul dengan kata dicoret (strike), stiker berputar masuk, dan kartu langkah yang berotasi saat scroll. */
 export default function StrikeSection() {
   const root = useRef<HTMLElement>(null);
 
@@ -37,7 +38,7 @@ export default function StrikeSection() {
             opacity: 1,
             ease: "none",
             stagger: 0.14,
-            scrollTrigger: { trigger: ".strike-sec h2", start: "top 90%", end: "top 40%", scrub: 0.6 },
+            scrollTrigger: { trigger: ".strike-sec h2", start: "top 90%", end: "top 45%", scrub: 0.6 },
           }
         );
 
@@ -45,35 +46,35 @@ export default function StrikeSection() {
         gsap.to(".strike-line", {
           scaleX: 1,
           ease: "none",
-          scrollTrigger: { trigger: ".strike-sec h2", start: "top 45%", end: "top 20%", scrub: 0.5 },
+          scrollTrigger: { trigger: ".strike-sec h2", start: "top 50%", end: "top 25%", scrub: 0.5 },
         });
 
         // stiker berputar masuk
         gsap.fromTo(
           ".sticker",
-          { rotate: -32, scale: 0, opacity: 0 },
+          { rotate: -30, scale: 0, opacity: 0 },
           {
-            rotate: -4,
+            rotate: -3,
             scale: 1,
             opacity: 1,
             duration: 0.9,
-            ease: "back.out(2.2)",
-            scrollTrigger: { trigger: ".sticker", start: "top 85%", toggleActions: "play none none reverse" },
+            ease: "back.out(2)",
+            scrollTrigger: { trigger: ".sticker", start: "top 88%", toggleActions: "play none none reverse" },
           }
         );
 
-        // chip langkah: masuk dari samping sambil berotasi
+        // kartu langkah: masuk dari samping sambil berotasi
         gsap.utils.toArray<HTMLElement>(".step").forEach((el, i) => {
           const dir = i % 2 === 0 ? -1 : 1;
           gsap.fromTo(
             el,
-            { x: 140 * dir, rotate: 14 * dir, opacity: 0 },
+            { x: 90 * dir, rotate: 9 * dir, opacity: 0 },
             {
               x: 0,
-              rotate: (i - 1) * 3,
+              rotate: 0,
               opacity: 1,
               ease: "none",
-              scrollTrigger: { trigger: el, start: "top 95%", end: "top 62%", scrub: 0.7 },
+              scrollTrigger: { trigger: el, start: "top 96%", end: "top 66%", scrub: 0.7 },
             }
           );
         });
@@ -83,10 +84,11 @@ export default function StrikeSection() {
   );
 
   return (
-    <section className="strike-sec" ref={root}>
+    <section className="sec strike-sec" ref={root} id="alur">
       <div className="wrap">
-        <h2 className="display" aria-label="Bukan sekadar link biasa.">
-          <W>Bukan</W>
+        <span className="kicker">alur</span>
+        <h2 className="display" aria-label="bukan sekadar link biasa.">
+          <W>bukan</W>
           <span className="word-wrap">
             <span className="word strike-word">
               sekadar
@@ -98,11 +100,17 @@ export default function StrikeSection() {
         </h2>
         <span className="sticker">langsung ke jalurnya</span>
 
-        <div className="steps">
-          <span className="step">Klik</span>
-          <span className="step">Ikuti</span>
-          <span className="step">Ngobrol</span>
-        </div>
+        <ol className="steps">
+          {STEPS.map((s) => (
+            <li className="step" key={s.no}>
+              <span className="step-no" aria-hidden="true">
+                {s.no}
+              </span>
+              <h3>{s.title}</h3>
+              <p>{s.text}</p>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   );

@@ -4,7 +4,8 @@ import { useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import { FaInstagram, FaTiktok, FaWhatsapp } from "react-icons/fa6";
+import { FaArrowRight, FaInstagram, FaTiktok, FaWhatsapp } from "react-icons/fa6";
+import Title from "./Title";
 import { CARDS, type IconKey } from "@/lib/links";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
@@ -16,7 +17,7 @@ const ICONS: Record<IconKey, React.ReactNode> = {
 };
 
 const SHADOW = "6px 6px 0px #111";
-const SHADOW_HOVER = "11px 11px 0px #111";
+const SHADOW_HOVER = "10px 10px 0px #111";
 
 export default function Cards() {
   const root = useRef<HTMLElement>(null);
@@ -28,8 +29,8 @@ export default function Cards() {
       mm.add("(prefers-reduced-motion: no-preference)", () => {
         const cards = gsap.utils.toArray<HTMLElement>(".card");
 
-        // animasi masuk: naik, sedikit miring, berurutan
-        gsap.set(cards, { opacity: 0, y: 90, rotate: (i: number) => (i % 2 === 0 ? -3 : 3) });
+        // animasi masuk: naik dan sedikit miring, berurutan
+        gsap.set(cards, { opacity: 0, y: 72, rotate: (i: number) => (i % 2 === 0 ? -2.5 : 2.5) });
         ScrollTrigger.batch(cards, {
           start: "top 90%",
           once: true,
@@ -38,41 +39,35 @@ export default function Cards() {
               opacity: 1,
               y: 0,
               rotate: 0,
-              duration: 1,
-              ease: "back.out(1.5)",
-              stagger: 0.14,
+              duration: 0.95,
+              ease: "back.out(1.4)",
+              stagger: 0.12,
               overwrite: true,
             }),
         });
 
-        // hover: kartu terangkat dan ikon sedikit bergoyang
+        // hover: kartu terangkat, ikon sedikit miring
         const cleanups: Array<() => void> = [];
         cards.forEach((card) => {
           const tile = card.querySelector<HTMLElement>(".tile");
           const enter = contextSafe!(() => {
             gsap.to(card, { x: -4, y: -4, boxShadow: SHADOW_HOVER, duration: 0.25, ease: "power3.out" });
-            gsap.to(tile, { rotate: -8, scale: 1.1, duration: 0.45, ease: "back.out(3)" });
+            gsap.to(tile, { rotate: -8, scale: 1.08, duration: 0.45, ease: "back.out(3)" });
           });
           const leave = contextSafe!(() => {
             gsap.to(card, { x: 0, y: 0, boxShadow: SHADOW, duration: 0.4, ease: "power3.out" });
-            gsap.to(tile, { rotate: 0, scale: 1, duration: 0.45, ease: "elastic.out(1, 0.5)" });
+            gsap.to(tile, { rotate: 0, scale: 1, duration: 0.45, ease: "power3.out" });
           });
           card.addEventListener("pointerenter", enter);
           card.addEventListener("pointerleave", leave);
+          card.addEventListener("focus", enter);
+          card.addEventListener("blur", leave);
           cleanups.push(() => {
             card.removeEventListener("pointerenter", enter);
             card.removeEventListener("pointerleave", leave);
+            card.removeEventListener("focus", enter);
+            card.removeEventListener("blur", leave);
           });
-        });
-
-        // kotak ikon melayang pelan
-        gsap.to(".tile", {
-          y: -5,
-          duration: 1.6,
-          ease: "sine.inOut",
-          yoyo: true,
-          repeat: -1,
-          stagger: { each: 0.25, from: "start" },
         });
 
         return () => cleanups.forEach((fn) => fn());
@@ -82,21 +77,35 @@ export default function Cards() {
   );
 
   return (
-    <section className="cards-sec" ref={root} id="links">
+    <section className="sec cards-sec" ref={root} id="links">
       <div className="wrap">
-        <div className="cards-intro">
-          <span className="section-kicker">— social links</span>
-          <h2 className="display">temuin gw di sini.</h2>
+        <div className="sec-head">
+          <span className="kicker">link</span>
+          <Title text="temuin gw di sini." />
         </div>
-        <div className="card-list">
+        <div className="card-grid">
           {CARDS.map((c) => (
-            <a key={c.no} className="card" href={c.href} target="_blank" rel="noopener noreferrer" aria-label={`${c.title} — ${c.sub}`}>
-              <span className="tile" style={{ background: c.tile }}>
+            <a
+              key={c.no}
+              className="card"
+              href={c.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${c.title}, ${c.sub}`}
+            >
+              <span className="card-top">
+                <span className="no">{c.no}</span>
+                <span className="go" aria-hidden="true">
+                  <FaArrowRight />
+                </span>
+              </span>
+              <span className="tile" style={{ background: c.tile }} aria-hidden="true">
                 {ICONS[c.icon]}
               </span>
               <span className="txt">
                 <b>{c.title}</b>
-                <span>{c.sub}</span>
+                <span className="sub">{c.sub}</span>
+                <span className="act">{c.action}</span>
               </span>
             </a>
           ))}
