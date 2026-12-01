@@ -17,7 +17,7 @@ const mono = Space_Mono({
 });
 
 const TITLE = "eqsvsall · semua link di satu tempat";
-const DESC = "WhatsApp, Instagram, dan TikTok eqsvsall di satu halaman. Pilih satu, langsung terhubung.";
+const DESC = "whatsapp, instagram, dan tiktok eqsvsall di satu halaman. pilih satu, langsung terhubung.";
 
 export const metadata: Metadata = {
   title: TITLE,

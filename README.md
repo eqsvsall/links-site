@@ -106,6 +106,31 @@ npm run build
 npm start
 ```
 
+## Kustomisasi
+
+### Mengubah tautan sosial
+
+Edit file `lib/links.ts`. Di sana tersedia konfigurasi nomor WhatsApp, pesan awal chat, username, dan URL untuk setiap kartu sosial.
+
+### Mengubah tampilan
+
+Edit `app/globals.css` untuk menyesuaikan warna, font, ukuran, spacing, border, shadow, dan responsive breakpoint. Variabel warna utama berada di bagian `:root`.
+
+### Mengubah musik
+
+Ganti file `public/vlowns-media.mp3` dengan audio milik sendiri, lalu sesuaikan sumber audio di `components/MusicPlayer.tsx` jika nama filenya berbeda. Pemutaran otomatis dapat dibatasi oleh kebijakan browser.
+
+## Deployment ke Vercel
+
+1. Push repository ke GitHub.
+2. Import repository tersebut dari dashboard Vercel.
+3. Pastikan framework terdeteksi sebagai **Next.js**.
+4. Jalankan deployment dengan build command default `next build`.
+
+Vercel akan membuat deployment baru setiap kali perubahan di-push ke branch yang terhubung.
+
+---
+
 <div align="center">
   <strong>EQSVSALL</strong><br />
   <sub>All my links. One place.</sub>

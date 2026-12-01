@@ -70,7 +70,7 @@ export default function Hero() {
           </span>
           <Title as="h1" mode="load" text="semua link gw, satu tempat." />
           <p className="lead">
-            whatsApp, instagram, dan tikTok gw ada di satu halaman, pilih salah satu and langsung terhubung.
+            whatsapp, instagram, dan tiktok gw ada di satu halaman. pilih salah satu, langsung terhubung.
           </p>
           <div className="hero-actions">
             <a className="btn btn-lg green" href={WA_CHAT} target="_blank" rel="noopener noreferrer">

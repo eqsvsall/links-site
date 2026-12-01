@@ -10,12 +10,12 @@ import Title from "./Title";
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 const STACK = [
-  { name: "Next.js", icon: <SiNextdotjs /> },
-  { name: "React", icon: <SiReact /> },
-  { name: "TypeScript", icon: <SiTypescript /> },
-  { name: "GSAP", icon: <SiGreensock /> },
-  { name: "Vercel", icon: <SiVercel /> },
-  { name: "GitHub", icon: <SiGithub /> },
+  { name: "next.js", icon: <SiNextdotjs /> },
+  { name: "react", icon: <SiReact /> },
+  { name: "typescript", icon: <SiTypescript /> },
+  { name: "gsap", icon: <SiGreensock /> },
+  { name: "vercel", icon: <SiVercel /> },
+  { name: "github", icon: <SiGithub /> },
 ];
 
 export default function Stack() {
@@ -45,7 +45,7 @@ export default function Stack() {
           <span className="kicker">stack</span>
           <Title text="dibuat dengan." />
           <p className="sec-lead">
-            web dibangun with full tech stack dibawah
+            halaman ini dibangun dengan teknologi di bawah. animasinya pakai gsap dan scroll halus pakai lenis.
           </p>
         </div>
         <ul className="pills">
