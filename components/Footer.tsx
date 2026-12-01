@@ -37,7 +37,7 @@ export default function Footer() {
           <div className="contact-main">
             <span className="kicker fade">kontak</span>
             <Title text="ayo ngobrol." className="contact-title" />
-            <p className="fade">Ada pertanyaan atau mau kerja bareng? Chat langsung lewat WhatsApp, gw balas secepatnya.</p>
+            <p className="fade">ada pertanyaan atau mau kerja bareng? chat langsung lewat whatsApp, gw balas secepatnya.</p>
             <div className="contact-actions fade">
               <a className="wa-cta" href={WA_CHAT} target="_blank" rel="noopener noreferrer">
                 <span className="wa-cta-ico" aria-hidden="true">
@@ -77,11 +77,11 @@ export default function Footer() {
         <div className="wrap">
           <div className="foot-cols">
             <div className="foot-brand">
-              <a className="brand" href="#top" aria-label="eqsvsall, ke atas">
+              <a className="brand" href="#top" aria-label="eqsvsall">
                 <i aria-hidden="true">v</i>
                 <span>eqsvsall</span>
               </a>
-              <p>Semua link gw, satu tempat.</p>
+              <p>semua link gw, satu tempat.</p>
             </div>
             <nav className="foot-col" aria-label="navigasi footer">
               <h3>halaman</h3>
@@ -101,7 +101,7 @@ export default function Footer() {
             </div>
           </div>
           <div className="foot-line">
-            <small>© 2026 eqsvsall. Dibuat dengan Next.js, GSAP, dan Lenis.</small>
+            <small>© 2026 eqsvsall</small>
             <a className="to-top" href="#top">
               ke atas
               <FaArrowUp aria-hidden="true" />
